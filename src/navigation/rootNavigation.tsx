@@ -1,0 +1,32 @@
+import React from "react"
+
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import Home from "../screens/home";
+import TabNavigator from "./tabNavigator";
+import AppRoutes from "../utils/routes";
+import ProductsList from "../screens/products/productsList";
+import ProductDetail from "../screens/products/productDetail";
+import Login from "../screens/auth/login";
+import Register from "../screens/auth/register";
+
+const Stack = createNativeStackNavigator();
+
+const RootNavigator:React.FC=() => {
+    return(
+<Stack.Navigator screenOptions={{headerBackTitle:"Geri"}}>
+      <Stack.Screen options={{headerShown:false}} name={AppRoutes.TABMENU} component={TabNavigator} />
+      <Stack.Screen name={AppRoutes.PRODUCTLIST} component={ProductsList}/>
+      <Stack.Screen options={
+        {
+            headerShown:false
+        }
+      } name={AppRoutes.PRODUCTDETAIL} component={ProductDetail}/>
+<Stack.Screen name={AppRoutes.LOGIN} component={Login}/>
+<Stack.Screen name={AppRoutes.REGISTER} component={Register}/>
+
+    </Stack.Navigator>
+    )
+}
+
+
+export default RootNavigator
